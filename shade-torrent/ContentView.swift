@@ -184,6 +184,11 @@ struct TorrentRow: View {
                         Label(torrent.downloadRate.formattedRate, systemImage: "arrow.down")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        if let eta = torrent.timeLeft {
+                            Text("— \(eta.formattedETA)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
@@ -240,6 +245,9 @@ struct TorrentDetailView: View {
                     LabeledContent("Downloaded", value: torrent.totalDone.formattedSize)
                     if torrent.downloadRate > 0 {
                         LabeledContent("↓ Speed", value: torrent.downloadRate.formattedRate)
+                    }
+                    if let eta = torrent.timeLeft {
+                        LabeledContent("Time Left", value: eta.formattedETA)
                     }
                     if torrent.uploadRate > 0 {
                         LabeledContent("↑ Speed", value: torrent.uploadRate.formattedRate)

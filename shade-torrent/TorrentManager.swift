@@ -63,6 +63,14 @@ struct TorrentItem: Identifiable {
         if isPaused  { return "Paused" }
         return state.label
     }
+
+    /// Estimated seconds remaining. nil when not downloading or rate is unknown.
+    var timeLeft: TimeInterval? {
+        guard case .downloading = state, !isPaused, !isStopped, downloadRate > 0 else { return nil }
+        let remaining = totalSize - totalDone
+        guard remaining > 0 else { return nil }
+        return Double(remaining) / Double(downloadRate)
+    }
 }
 
 // MARK: - TorrentManager
@@ -312,5 +320,22 @@ extension Int64 {
 extension Int {
     var formattedRate: String {
         Int64(self).formattedSize + "/s"
+    }
+}
+
+extension TimeInterval {
+    var formattedETA: String {
+        let total = Int(self)
+        if total < 60   { return "\(total)s" }
+        if total < 3600 {
+            let m = total / 60, s = total % 60
+            return s > 0 ? "\(m)m \(s)s" : "\(m)m"
+        }
+        if total < 86400 {
+            let h = total / 3600, m = (total % 3600) / 60
+            return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+        }
+        let d = total / 86400, h = (total % 86400) / 3600
+        return h > 0 ? "\(d)d \(h)h" : "\(d)d"
     }
 }
