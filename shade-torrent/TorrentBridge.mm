@@ -100,7 +100,7 @@ struct SessionImpl {
             [NSMutableArray arrayWithCapacity:fs.num_files()];
         for (lt::file_index_t i{0}; i < lt::file_index_t{fs.num_files()}; ++i) {
             TorrentFileEntry *entry = [[TorrentFileEntry alloc] init];
-            entry.name = [NSString stringWithUTF8String:fs.file_name(i).to_string().c_str()];
+            entry.name = [NSString stringWithUTF8String:std::string(fs.file_name(i)).c_str()];
             entry.size = fs.file_size(i);
             [files addObject:entry];
         }
@@ -246,7 +246,7 @@ struct SessionImpl {
                     [NSMutableArray arrayWithCapacity:numFiles];
                 for (lt::file_index_t fi{0}; fi < lt::file_index_t{numFiles}; ++fi) {
                     TorrentFileEntry *e = [[TorrentFileEntry alloc] init];
-                    e.name = [NSString stringWithUTF8String:fs.file_name(fi).to_string().c_str()];
+                    e.name = [NSString stringWithUTF8String:std::string(fs.file_name(fi)).c_str()];
                     e.size = fs.file_size(fi);
                     [entries addObject:e];
                 }
@@ -403,7 +403,7 @@ struct SessionImpl {
             [NSMutableArray arrayWithCapacity:fs.num_files()];
         for (lt::file_index_t i{0}; i < lt::file_index_t{fs.num_files()}; ++i) {
             TorrentFileEntry *entry = [[TorrentFileEntry alloc] init];
-            entry.name = [NSString stringWithUTF8String:fs.file_name(i).to_string().c_str()];
+            entry.name = [NSString stringWithUTF8String:std::string(fs.file_name(i)).c_str()];
             entry.size = fs.file_size(i);
             [files addObject:entry];
         }
