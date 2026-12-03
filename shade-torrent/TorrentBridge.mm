@@ -34,8 +34,8 @@ struct SessionImpl {
         lt::settings_pack pack;
         // Only emit error and status alerts — we poll handles directly for progress
         pack.set_int(lt::settings_pack::alert_mask,
-                     static_cast<int>(lt::alert_category::error |
-                                      lt::alert_category::status));
+                     static_cast<int>(static_cast<unsigned int>(
+                         lt::alert_category::error | lt::alert_category::status)));
         session = std::make_unique<lt::session>(std::move(pack));
     }
 };
@@ -267,7 +267,7 @@ struct SessionImpl {
                 auto prios = h.get_file_priorities();
                 NSMutableArray<NSNumber *> *prioArr = [NSMutableArray arrayWithCapacity:numFiles];
                 for (int fi = 0; fi < numFiles; fi++) {
-                    int p = (fi < (int)prios.size()) ? (int)prios[fi] : 1;
+                    int p = (fi < (int)prios.size()) ? static_cast<int>(static_cast<unsigned char>(prios[fi])) : 1;
                     [prioArr addObject:@(p)];
                 }
                 s.filePriorities = prioArr;
