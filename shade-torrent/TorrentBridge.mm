@@ -34,8 +34,8 @@ struct SessionImpl {
         lt::settings_pack pack;
         // Only emit error and status alerts — we poll handles directly for progress
         pack.set_int(lt::settings_pack::alert_mask,
-                     static_cast<int>(lt::alert_category::error |
-                                      lt::alert_category::status));
+                     static_cast<int>(static_cast<unsigned int>(
+                         lt::alert_category::error | lt::alert_category::status)));
         session = std::make_unique<lt::session>(std::move(pack));
     }
 };
@@ -100,7 +100,7 @@ struct SessionImpl {
             [NSMutableArray arrayWithCapacity:fs.num_files()];
         for (lt::file_index_t i{0}; i < lt::file_index_t{fs.num_files()}; ++i) {
             TorrentFileEntry *entry = [[TorrentFileEntry alloc] init];
-            entry.name = [NSString stringWithUTF8String:fs.file_name(i).to_string().c_str()];
+            entry.name = [NSString stringWithUTF8String:std::string(fs.file_name(i)).c_str()];
             entry.size = fs.file_size(i);
             [files addObject:entry];
         }
@@ -246,7 +246,7 @@ struct SessionImpl {
                     [NSMutableArray arrayWithCapacity:numFiles];
                 for (lt::file_index_t fi{0}; fi < lt::file_index_t{numFiles}; ++fi) {
                     TorrentFileEntry *e = [[TorrentFileEntry alloc] init];
-                    e.name = [NSString stringWithUTF8String:fs.file_name(fi).to_string().c_str()];
+                    e.name = [NSString stringWithUTF8String:std::string(fs.file_name(fi)).c_str()];
                     e.size = fs.file_size(fi);
                     [entries addObject:e];
                 }
@@ -267,7 +267,7 @@ struct SessionImpl {
                 auto prios = h.get_file_priorities();
                 NSMutableArray<NSNumber *> *prioArr = [NSMutableArray arrayWithCapacity:numFiles];
                 for (int fi = 0; fi < numFiles; fi++) {
-                    int p = (fi < (int)prios.size()) ? (int)prios[fi] : 1;
+                    int p = (fi < (int)prios.size()) ? static_cast<int>(static_cast<unsigned char>(prios[fi])) : 1;
                     [prioArr addObject:@(p)];
                 }
                 s.filePriorities = prioArr;
@@ -403,7 +403,7 @@ struct SessionImpl {
             [NSMutableArray arrayWithCapacity:fs.num_files()];
         for (lt::file_index_t i{0}; i < lt::file_index_t{fs.num_files()}; ++i) {
             TorrentFileEntry *entry = [[TorrentFileEntry alloc] init];
-            entry.name = [NSString stringWithUTF8String:fs.file_name(i).to_string().c_str()];
+            entry.name = [NSString stringWithUTF8String:std::string(fs.file_name(i)).c_str()];
             entry.size = fs.file_size(i);
             [files addObject:entry];
         }
